@@ -1,0 +1,30 @@
+<configuration>
+    <!-- Konzol kimenet (színes) -->
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <!-- ANSI color támogatás -->
+            <pattern>
+                %highlight(%-5level) %cyan(%d{HH:mm:ss.SSS}) [%green(%thread)] %blue(%logger{36}) - %msg%n
+            </pattern>
+        </encoder>
+    </appender>
+<!--Mivel dockerben lesz és ami a konzolra írva megjelenik azt a docker automatikusan naplózza így nem kell külön fileba írni-->
+<!--    &lt;!&ndash; Fájl kimenet (színtelen, naplófájl) &ndash;&gt;-->
+<!--    <appender name="FILE" class="ch.qos.logback.core.FileAppender">-->
+<!--        &lt;!&ndash; fájl elérési útja &ndash;&gt;-->
+<!--        <file>logs/app.log</file>-->
+<!--        &lt;!&ndash; ha nem akarod, hogy felülírja &ndash;&gt;-->
+<!--        <append>true</append>-->
+<!--        <encoder>-->
+<!--            &lt;!&ndash; Egyszerű, színtelen formátum &ndash;&gt;-->
+<!--            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n</pattern>-->
+<!--        </encoder>-->
+<!--    </appender>-->
+
+    <!-- Root logger: mindkettőbe írjon -->
+    <root level="debug">
+        <appender-ref ref="CONSOLE"/>
+<!--        <appender-ref ref="FILE"/>-->
+    </root>
+</configuration>
