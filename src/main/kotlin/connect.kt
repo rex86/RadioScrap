@@ -81,3 +81,7 @@ fun splitBy2PartsSong(fullString: String): Pair<String, String>? {
     return artist to title
 
 }
+
+fun ezCsinalValamit(name:String): String{
+    TODO("Implement later")
+}
